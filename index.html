@@ -376,6 +376,59 @@
   }
   #toast.show{transform:translateY(0);opacity:1;}
   #toast i{color:var(--gold);}
+
+  /* ═══════════ MOTION & QUICK VIEW ═══════════ */
+  html.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
+  html.js .reveal.reveal-left{transform:translateX(-42px);}
+  html.js .reveal.reveal-right{transform:translateX(42px);}
+  html.js .reveal.is-visible{opacity:1;transform:translate(0);}
+  .p-row{transition:transform .35s ease;}
+  .p-row:hover .p-name{color:var(--accent);}
+  .p-frame{overflow:hidden;}
+  .p-frame::after{background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.48) 45%,transparent 70%);border:none;width:130%;height:100%;top:0;right:auto;bottom:auto;left:-150%;transition:left .75s ease;}
+  .p-frame:hover::after{left:120%;}
+  .btn-quick{border:0;background:none;color:var(--accent);font:600 11.5px 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:11px 0;position:relative;}
+  .btn-quick::after{content:' ';position:absolute;left:0;right:0;bottom:5px;height:1px;background:currentColor;transform:scaleX(.45);transform-origin:left;transition:transform .25s ease;}
+  .btn-quick:hover::after,.btn-quick:focus-visible::after{transform:scaleX(1);}
+  .p-buy{gap:20px;}
+
+  .quick-view{position:fixed;inset:0;z-index:700;display:grid;place-items:center;padding:22px;background:rgba(7,4,3,.78);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;}
+  .quick-view.open{opacity:1;visibility:visible;}
+  .quick-view-dialog{position:relative;width:min(900px,100%);max-height:min(730px,calc(100vh - 44px));overflow:auto;background:var(--parchment);border:1px solid var(--gold);box-shadow:0 32px 80px rgba(0,0,0,.5);display:grid;grid-template-columns:.9fr 1.1fr;transform:translateY(22px) scale(.98);transition:transform .35s cubic-bezier(.2,.7,.2,1);}
+  .quick-view.open .quick-view-dialog{transform:translateY(0) scale(1);}
+  .quick-view-image{min-height:470px;background:var(--parchment-2);overflow:hidden;}
+  .quick-view-image img{width:100%;height:100%;object-fit:cover;}
+  .quick-view-copy{align-self:center;padding:54px 48px;}
+  .quick-view-copy .p-notes{margin-top:23px;}
+  .quick-view-copy .p-desc{margin-bottom:25px;}
+  .modal-close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border:1px solid var(--line-gold);background:rgba(250,246,236,.92);color:var(--ink);font-size:19px;cursor:pointer;transition:background .25s ease,color .25s ease;}
+  .modal-close:hover,.modal-close:focus-visible{background:var(--ink);color:var(--cream);}
+  body.modal-open{overflow:hidden;}
+
+  @media (max-width:700px){
+    html{overflow-x:clip;}
+    html.js .reveal.reveal-left,html.js .reveal.reveal-right{transform:translateY(24px);}
+    section{padding:76px 0;}
+    .hero{min-height:auto;padding:132px 0 72px;}
+    .hero-grid{grid-template-columns:1fr;gap:8px;}
+    .hero-left{padding:0;}
+    .hero h1{font-size:clamp(52px,18vw,82px);}
+    .hero-right{min-height:330px;}
+    .hero-logo-stage{transform:scale(.78);}
+    .hero-pillars{gap:18px;margin-top:38px;}
+    .hero-pillars .pillar{max-width:150px;}
+    .p-buy{align-items:flex-start;gap:13px;}
+    .quick-view{padding:12px;}
+    .quick-view-dialog{grid-template-columns:1fr;max-height:calc(100vh - 24px);}
+    .quick-view-image{min-height:245px;max-height:38vh;}
+    .quick-view-copy{padding:30px 25px;}
+    .quick-view-copy .p-name{font-size:31px;}
+    #toast{left:16px;right:16px;bottom:16px;padding:14px 16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html.js .reveal,html.js .reveal.reveal-left,html.js .reveal.reveal-right{opacity:1;transform:none;transition:none;}
+    .quick-view,.quick-view-dialog,.p-frame::after{transition:none;}
+  }
 </style>
 </head>
 <body>
@@ -465,7 +518,7 @@
 <!-- ═══════════ PRODUCTS ═══════════ -->
 <section id="products">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">The Collection</span>
       <h2>Six Scents, Six Patterns</h2>
       <p class="section-copy">Each Naqsh elixir is a small, deliberate engraving — composed in limited batches and finished by hand. Wear the one that matches your pattern, or collect all six.</p>
@@ -475,10 +528,10 @@
 
       <!-- 01 MEHER — image right -->
       <div class="p-row" style="--accent:#9c2a3a;">
-        <div class="p-media">
+        <div class="p-media reveal reveal-left">
           <div class="p-frame"><img src="assets/meher.jpg" alt="Naqsh Meher — deep red perfume bottle among red roses and oud wood"/><span></span></div>
         </div>
-        <div class="p-copy">
+        <div class="p-copy reveal reveal-right">
           <span class="p-index">No. 01 — Rose &amp; Oud</span>
           <h3 class="p-name">Meher</h3>
           <p class="p-tagline">the warmth of an old devotion</p>
@@ -486,6 +539,7 @@
           <p class="p-desc">Meher opens with a flush of Bulgarian rose and threads of saffron, deepening into smouldering oud and temple incense. A base of amber and musk lingers like a promise kept — rich, devotional, and unmistakably intimate.</p>
           <div class="p-buy">
             <span class="p-price">₹4,200</span>
+            <button class="btn-quick" type="button">Quick View</button>
             <button class="btn-cart" onclick="addToCart(this,'Meher','4,200')"><i class="fa-solid fa-bag-shopping"></i>Add to Cart</button>
           </div>
         </div>
@@ -493,10 +547,10 @@
 
       <!-- 02 RUHANI — image left -->
       <div class="p-row flip" style="--accent:#b9812f;">
-        <div class="p-media">
+        <div class="p-media reveal reveal-right">
           <div class="p-frame"><img src="assets/ruhani.jpg" alt="Naqsh Ruhani — golden amber perfume bottle with vanilla pods and cinnamon at sunset"/><span></span></div>
         </div>
-        <div class="p-copy">
+        <div class="p-copy reveal reveal-left">
           <span class="p-index">No. 02 — Amber &amp; Vanilla</span>
           <h3 class="p-name">Ruhani</h3>
           <p class="p-tagline">a soul warmed by dusk</p>
@@ -504,6 +558,7 @@
           <p class="p-desc">Ruhani carries the last light of a desert sunset — cinnamon and golden vanilla folding into tuberose and warm sandalwood, settling on skin like benzoin-scented silk. A gourmand oriental for the hours between prayer and rest.</p>
           <div class="p-buy">
             <span class="p-price">₹3,800</span>
+            <button class="btn-quick" type="button">Quick View</button>
             <button class="btn-cart" onclick="addToCart(this,'Ruhani','3,800')"><i class="fa-solid fa-bag-shopping"></i>Add to Cart</button>
           </div>
         </div>
@@ -511,10 +566,10 @@
 
       <!-- 03 AAB — image right -->
       <div class="p-row" style="--accent:#1f5c86;">
-        <div class="p-media">
+        <div class="p-media reveal reveal-left">
           <div class="p-frame"><img src="assets/aab.jpg" alt="Naqsh Aab — blue perfume bottle with mango and coconut by the ocean"/><span></span></div>
         </div>
-        <div class="p-copy">
+        <div class="p-copy reveal reveal-right">
           <span class="p-index">No. 03 — Mango &amp; Coconut</span>
           <h3 class="p-name">Aab</h3>
           <p class="p-tagline">the memory of monsoon shores</p>
@@ -522,6 +577,7 @@
           <p class="p-desc">Aab spills across skin like tide over sand — sun-ripened mango and coconut water, plumeria caught in a sea breeze, and a base of white musk that never quite dries. Bottled for wanderers who chase the coastline home.</p>
           <div class="p-buy">
             <span class="p-price">₹3,600</span>
+            <button class="btn-quick" type="button">Quick View</button>
             <button class="btn-cart" onclick="addToCart(this,'Aab','3,600')"><i class="fa-solid fa-bag-shopping"></i>Add to Cart</button>
           </div>
         </div>
@@ -529,10 +585,10 @@
 
       <!-- 04 RAAT — image left -->
       <div class="p-row flip" style="--accent:#a67c3d;">
-        <div class="p-media">
+        <div class="p-media reveal reveal-right">
           <div class="p-frame"><img src="assets/raat.jpg" alt="Naqsh Raat — black perfume bottle with tobacco leaves and city skyline at night"/><span></span></div>
         </div>
-        <div class="p-copy">
+        <div class="p-copy reveal reveal-left">
           <span class="p-index">No. 04 — Tobacco &amp; Oud</span>
           <h3 class="p-name">Raat</h3>
           <p class="p-tagline">what the city keeps after dark</p>
@@ -540,6 +596,7 @@
           <p class="p-desc">Raat is the hour after the lanterns dim — dried dates and black pepper giving way to tobacco leaf and smouldering oud, wrapped in leather and dark amber. Confident, nocturnal, and impossible to forget.</p>
           <div class="p-buy">
             <span class="p-price">₹4,100</span>
+            <button class="btn-quick" type="button">Quick View</button>
             <button class="btn-cart" onclick="addToCart(this,'Raat','4,100')"><i class="fa-solid fa-bag-shopping"></i>Add to Cart</button>
           </div>
         </div>
@@ -547,10 +604,10 @@
 
       <!-- 05 ZIYA — image right -->
       <div class="p-row" style="--accent:#7c8a99;">
-        <div class="p-media">
+        <div class="p-media reveal reveal-left">
           <div class="p-frame"><img src="assets/ziya.jpg" alt="Naqsh Ziya — clear silver perfume bottle with citrus and jasmine"/><span></span></div>
         </div>
-        <div class="p-copy">
+        <div class="p-copy reveal reveal-right">
           <span class="p-index">No. 05 — Citrus &amp; Jasmine</span>
           <h3 class="p-name">Ziya</h3>
           <p class="p-tagline">the first light through jaali stone</p>
@@ -558,6 +615,7 @@
           <p class="p-desc">Ziya breaks like morning through carved stone — Sicilian lemon and neroli brightening into jasmine sambac, held together by cedar and clean musk. Radiant, precise, and endlessly wearable.</p>
           <div class="p-buy">
             <span class="p-price">₹3,500</span>
+            <button class="btn-quick" type="button">Quick View</button>
             <button class="btn-cart" onclick="addToCart(this,'Ziya','3,500')"><i class="fa-solid fa-bag-shopping"></i>Add to Cart</button>
           </div>
         </div>
@@ -565,10 +623,10 @@
 
       <!-- 06 SEREIN — image left -->
       <div class="p-row flip" style="--accent:#2f7a5c;">
-        <div class="p-media">
+        <div class="p-media reveal reveal-right">
           <div class="p-frame"><img src="assets/serein.jpg" alt="Naqsh Serein — emerald green perfume bottle with mint and lime by the sea"/><span></span></div>
         </div>
-        <div class="p-copy">
+        <div class="p-copy reveal reveal-left">
           <span class="p-index">No. 06 — Mint &amp; Sea Salt</span>
           <h3 class="p-name">Serein</h3>
           <p class="p-tagline">calm after the storm</p>
@@ -576,6 +634,7 @@
           <p class="p-desc">Serein settles like the sea after a storm — lime and spearmint over salt-kissed jasmine, anchored by vetiver and sun-bleached driftwood. Cool, composed, and quietly magnetic.</p>
           <div class="p-buy">
             <span class="p-price">₹3,900</span>
+            <button class="btn-quick" type="button">Quick View</button>
             <button class="btn-cart" onclick="addToCart(this,'Serein','3,900')"><i class="fa-solid fa-bag-shopping"></i>Add to Cart</button>
           </div>
         </div>
@@ -599,7 +658,7 @@
       <!-- set 1 -->
       <div class="f-card"><span class="f-name">Gouri Prajapati</span><span class="f-roll">2501182</span></div>
       <span class="f-sep"><i class="fa-solid fa-diamond"></i></span>
-      <div class="f-card"><span class="f-name">Jahanvi Wadekar</span><span class="f-roll">2501227</span></div>
+      <div class="f-card"><span class="f-name">Jahnavi Wadekar</span><span class="f-roll">2501227</span></div>
       <span class="f-sep"><i class="fa-solid fa-diamond"></i></span>
       <div class="f-card"><span class="f-name">Abhishek Soni</span><span class="f-roll">2501162</span></div>
       <span class="f-sep"><i class="fa-solid fa-diamond"></i></span>
@@ -614,7 +673,7 @@
       <!-- set 2 (duplicate for seamless loop) -->
       <div class="f-card"><span class="f-name">Gouri Prajapati</span><span class="f-roll">2501182</span></div>
       <span class="f-sep"><i class="fa-solid fa-diamond"></i></span>
-      <div class="f-card"><span class="f-name">Jahanvi Wadekar</span><span class="f-roll">2501227</span></div>
+      <div class="f-card"><span class="f-name">Jahnavi Wadekar</span><span class="f-roll">2501227</span></div>
       <span class="f-sep"><i class="fa-solid fa-diamond"></i></span>
       <div class="f-card"><span class="f-name">Abhishek Soni</span><span class="f-roll">2501162</span></div>
       <span class="f-sep"><i class="fa-solid fa-diamond"></i></span>
@@ -736,7 +795,24 @@
 
 <div id="toast"><i class="fa-solid fa-diamond"></i><span id="toast-text"></span></div>
 
+<div class="quick-view" id="quick-view" aria-hidden="true">
+  <div class="quick-view-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-view-name">
+    <button class="modal-close" type="button" aria-label="Close quick view"><i class="fa-solid fa-xmark"></i></button>
+    <div class="quick-view-image"><img id="quick-view-image" src="" alt=""/></div>
+    <div class="quick-view-copy">
+      <span class="p-index" id="quick-view-index"></span>
+      <h3 class="p-name" id="quick-view-name"></h3>
+      <p class="p-tagline" id="quick-view-tagline"></p>
+      <div class="p-notes" id="quick-view-notes"></div>
+      <p class="p-desc" id="quick-view-desc"></p>
+      <div class="p-buy"><span class="p-price" id="quick-view-price"></span><button class="btn-cart" id="quick-view-cart" type="button"><i class="fa-solid fa-bag-shopping"></i>Add to Cart</button></div>
+    </div>
+  </div>
+</div>
+
 <script>
+  document.documentElement.classList.add('js');
+
   // header scroll state
   const header = document.getElementById('site-header');
   window.addEventListener('scroll', () => {
@@ -758,6 +834,78 @@
     icon.classList.add('fa-bars');
     icon.classList.remove('fa-xmark');
   }));
+
+  // scroll reveal: elements enter softly as the visitor explores the collection
+  document.querySelectorAll('#founders .section-head, #contact .section-head, .contact-info, .contact-form, footer .footer-brand, footer .footer-col, footer .footer-contact').forEach((element, index) => {
+    element.classList.add('reveal');
+    element.style.transitionDelay = `${Math.min(index % 3, 2) * 90}ms`;
+  });
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: .14 });
+  document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+  // product quick view
+  const quickView = document.getElementById('quick-view');
+  const quickViewCart = document.getElementById('quick-view-cart');
+  const modalClose = quickView.querySelector('.modal-close');
+  let quickViewTrigger = null;
+  let quickProduct = null;
+
+  function closeQuickView() {
+    quickView.classList.remove('open');
+    quickView.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    quickViewTrigger?.focus();
+  }
+
+  document.querySelectorAll('.btn-quick').forEach(button => {
+    button.addEventListener('click', () => {
+      quickViewTrigger = button;
+      const row = button.closest('.p-row');
+      quickProduct = {
+        name: row.querySelector('.p-name').textContent,
+        index: row.querySelector('.p-index').textContent,
+        tagline: row.querySelector('.p-tagline').textContent,
+        description: row.querySelector('.p-desc').textContent,
+        price: row.querySelector('.p-price').textContent,
+        image: row.querySelector('.p-frame img').src,
+        alt: row.querySelector('.p-frame img').alt,
+        notes: [...row.querySelectorAll('.p-notes span')].map(note => note.textContent)
+      };
+      document.getElementById('quick-view-name').textContent = quickProduct.name;
+      document.getElementById('quick-view-index').textContent = quickProduct.index;
+      document.getElementById('quick-view-tagline').textContent = quickProduct.tagline;
+      document.getElementById('quick-view-desc').textContent = quickProduct.description;
+      document.getElementById('quick-view-price').textContent = quickProduct.price;
+      const image = document.getElementById('quick-view-image');
+      image.src = quickProduct.image;
+      image.alt = quickProduct.alt;
+      const notes = document.getElementById('quick-view-notes');
+      notes.replaceChildren(...quickProduct.notes.map(note => {
+        const item = document.createElement('span');
+        item.textContent = note;
+        return item;
+      }));
+      quickView.classList.add('open');
+      quickView.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      modalClose.focus();
+    });
+  });
+  modalClose.addEventListener('click', closeQuickView);
+  quickView.addEventListener('click', event => { if (event.target === quickView) closeQuickView(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && quickView.classList.contains('open')) closeQuickView(); });
+  quickViewCart.addEventListener('click', () => {
+    if (!quickProduct) return;
+    showToast(`${quickProduct.name} added to your bag — ${quickProduct.price}`);
+    closeQuickView();
+  });
 
   // add to cart -> quantity controller (trash | quantity | plus)
   let toastTimer;
